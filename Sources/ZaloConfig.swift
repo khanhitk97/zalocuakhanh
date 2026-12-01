@@ -5,12 +5,12 @@ enum ZaloConfig {
     static let origin = "https://id.zalo.me"
     static let referer = "https://id.zalo.me/"
 
-    // UNVERIFIED: Điền đúng endpoint bắt được từ tab Network khi mở https://chat.zalo.me/
-    static let generateQRURL = ""       // VD: https://id.zalo.me/account/authen/qr/generate
-    static let waitingScanURL = ""      // VD: https://id.zalo.me/account/authen/qr/waiting-scan
-    static let waitingConfirmURL = ""   // VD: https://id.zalo.me/account/authen/qr/waiting-confirm
-    static let getLoginInfoURL = ""     // VD: https://wpa.chat.zalo.me/api/login/getLoginInfo?...
-    static let getFriendsURL = ""       // Endpoint lấy danh bạ sau khi có zpw_sek
+    // Đã điền đúng 4 endpoint bắt được từ Console
+    static let generateQRURL = "https://id.zalo.me/account/authen/qr/generate"
+    static let waitingScanURL = "https://id.zalo.me/account/authen/qr/waiting-scan"
+    static let waitingConfirmURL = "https://id.zalo.me/account/authen/qr/waiting-confirm"
+    static let getLoginInfoURL = "https://id.zalo.me/account/logininfo"
+    static let getFriendsURL = ""
 
     static var isConfigured: Bool {
         !generateQRURL.isEmpty && !waitingScanURL.isEmpty && !waitingConfirmURL.isEmpty
