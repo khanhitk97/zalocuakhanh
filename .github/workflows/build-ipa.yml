@@ -1,0 +1,49 @@
+name: Build ZaloNative IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned .app
+        run: |
+          xcodebuild \
+            -project ZaloNative.xcodeproj \
+            -scheme ZaloNative \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+
+      - name: Verify & Package IPA
+        run: |
+          APP_PATH="build/Build/Products/Release-iphoneos/ZaloNative.app"
+          test -d "$APP_PATH" || (echo "Build failed: ZaloNative.app not found" && exit 1)
+          rm -rf Payload ZaloNative.ipa
+          mkdir -p Payload
+          cp -r "$APP_PATH" Payload/
+          zip -r ZaloNative.ipa Payload
+          ls -lh ZaloNative.ipa
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZaloNative-IPA
+          path: ZaloNative.ipa
